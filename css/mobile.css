@@ -1,47 +1,14 @@
-<<<<<<< HEAD
 /* ============================================================
    STYLE POUR TÉLÉPHONE (écrans ≤ 900px)
-   Ce fichier s'applique UNIQUEMENT sur mobile et tablette.
-   Sur ordinateur, il est ignoré automatiquement.
    ============================================================ */
 
-/* La règle "@media" dit : "applique ce qui suit seulement
-   si l'écran fait 900px de large ou moins". */
 @media (max-width: 900px) {
-  /* ----- HEADER / MENU ----- */
-
-  /* On cache le menu horizontal */
+  /* ----- HEADER ----- */
   .menu {
     display: none;
-    position: fixed;
-    top: 70px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--fond);
-    flex-direction: column;
-    padding: 30px;
-    gap: 25px;
-    font-size: 22px;
-  }
-
-  /* Quand le JS ajoute la classe "ouvert", on montre le menu */
-  .menu.ouvert {
-    display: flex;
-  }
-
-  /* On affiche le bouton hamburger */
-  .menu-button {
-    display: block;
-  }
-
-  .header-inner {
-    gap: 10px;
   }
 
   /* ----- ACCUEIL (HERO) ----- */
-
-  /* Texte et photo les uns sous les autres */
   .hero-inner {
     flex-direction: column;
     text-align: center;
@@ -57,36 +24,76 @@
   }
 
   /* ----- À PROPOS ----- */
-
-  /* Les infos : une seule colonne au lieu de 2 */
   .infos {
     grid-template-columns: 1fr;
   }
 
   /* ----- COMPÉTENCES ----- */
-
-  /* 2 colonnes au lieu de 4 */
   .grille-competences {
     grid-template-columns: repeat(2, 1fr);
   }
 
   /* ----- PROJETS ----- */
-
-  /* 1 colonne au lieu de 3 */
   .grille-projets {
     grid-template-columns: 1fr;
   }
 
   /* ----- CONTACT ----- */
-
-  /* 1 colonne : formulaire au-dessus des réseaux */
   .contact-grille {
     grid-template-columns: 1fr;
+  }
+
+  /* ----- ESPACE EN BAS POUR LA BARRE FIXE ----- */
+  body {
+    padding-bottom: 65px;
+  }
+
+  /* ----- BARRE DE NAVIGATION FIXE EN BAS (style TikTok) ----- */
+  .barre-bas {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    background-color: var(--carte);
+    border-top: 1px solid var(--bordure);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4);
+  }
+
+  .barre-bas a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    height: 100%;
+    font-size: 20px;
+    color: var(--texte-gris);
+    transition: 0.3s;
+    gap: 2px;
+  }
+
+  .barre-bas a span {
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .barre-bas a.actif {
+    color: var(--bleu);
+  }
+
+  /* ----- BOUTON RETOUR EN HAUT (au-dessus de la barre) ----- */
+  .retour-haut {
+    bottom: 80px;
   }
 }
 
 /* ============================================================
-   STYLE POUR PETIT TÉLÉPHONE (écrans ≤ 500px)
+   PETIT TÉLÉPHONE (≤ 500px)
    ============================================================ */
 
 @media (max-width: 500px) {
@@ -103,267 +110,12 @@
     height: 220px;
   }
 
-  /* Compétences : 1 seule colonne sur petit téléphone */
   .grille-competences {
     grid-template-columns: 1fr;
   }
-}
-/* ============================================================
-   BARRE DE NAVIGATION FIXE EN BAS (style TikTok)
-   Visible UNIQUEMENT sur mobile (≤ 900px)
-   ============================================================ */
 
-.barre-bas {
-  position: fixed; /* reste toujours en bas de l'écran */
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 65px; /* hauteur de la barre */
-  background-color: var(--carte); /* fond sombre */
-  border-top: 1px solid var(--bordure); /* fine ligne en haut */
-  display: flex; /* les 6 liens sur une ligne */
-  justify-content: space-around; /* espace égal entre chaque */
-  align-items: center; /* centre verticalement */
-  z-index: 100; /* passe au-dessus du contenu */
-  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4); /* ombre vers le haut */
-}
-
-/* Chaque lien de la barre (icône + texte en dessous) */
-.barre-bas a {
-  display: flex;
-  flex-direction: column; /* icône au-dessus du texte */
-  align-items: center; /* centré horizontalement */
-  justify-content: center;
-  flex: 1; /* chaque lien prend la même largeur */
-  height: 100%;
-  font-size: 20px; /* taille de l'icône */
-  color: var(--texte-gris); /* couleur par défaut (gris) */
-  transition: 0.3s;
-  gap: 2px; /* petit espace entre icône et texte */
-}
-
-/* Le texte sous l'icône */
-.barre-bas a span {
-  font-size: 10px; /* tout petit texte */
-  font-weight: 500;
-}
-
-/* Au clic / survol : le lien devient bleu */
-.barre-bas a:hover,
-.barre-bas a:active {
-  color: var(--bleu);
-}
-
-/* Le lien de la section où on est actuellement (classe ajoutée par JS) */
-.barre-bas a.actif {
-  color: var(--bleu);
-}
-
-/* ============================================================
-   ESPACE EN BAS POUR NE PAS CACHER LE CONTENU SOUS LA BARRE
-   ============================================================ */
-
-/* Sans ça, le footer serait caché derrière la barre.
-   On ajoute du padding en bas du body. */
-@media (max-width: 900px) {
-  body {
-    padding-bottom: 65px; /* même hauteur que la barre */
+  .bouton-whatsapp {
+    padding: 15px 25px;
+    font-size: 16px;
   }
 }
-
-/* ============================================================
-   CACHER LA BARRE SUR ORDINATEUR
-   ============================================================ */
-
-/* Sur ordinateur (écran > 900px), la barre ne s'affiche PAS.
-   On utilise la version normale du menu en haut. */
-@media (min-width: 901px) {
-  .barre-bas {
-    display: none;
-  }
-}
-=======
-/* ============================================================
-   STYLE POUR TÉLÉPHONE (écrans ≤ 900px)
-   Ce fichier s'applique UNIQUEMENT sur mobile et tablette.
-   Sur ordinateur, il est ignoré automatiquement.
-   ============================================================ */
-
-/* La règle "@media" dit : "applique ce qui suit seulement
-   si l'écran fait 900px de large ou moins". */
-@media (max-width: 900px) {
-  /* ----- HEADER / MENU ----- */
-
-  /* On cache le menu horizontal */
-  .menu {
-    display: none;
-    position: fixed;
-    top: 70px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--fond);
-    flex-direction: column;
-    padding: 30px;
-    gap: 25px;
-    font-size: 22px;
-  }
-
-  /* Quand le JS ajoute la classe "ouvert", on montre le menu */
-  .menu.ouvert {
-    display: flex;
-  }
-
-  /* On affiche le bouton hamburger */
-  .menu-button {
-    display: block;
-  }
-
-  .header-inner {
-    gap: 10px;
-  }
-
-  /* ----- ACCUEIL (HERO) ----- */
-
-  /* Texte et photo les uns sous les autres */
-  .hero-inner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .hero-boutons {
-    justify-content: center;
-  }
-
-  .bio {
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  /* ----- À PROPOS ----- */
-
-  /* Les infos : une seule colonne au lieu de 2 */
-  .infos {
-    grid-template-columns: 1fr;
-  }
-
-  /* ----- COMPÉTENCES ----- */
-
-  /* 2 colonnes au lieu de 4 */
-  .grille-competences {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* ----- PROJETS ----- */
-
-  /* 1 colonne au lieu de 3 */
-  .grille-projets {
-    grid-template-columns: 1fr;
-  }
-
-  /* ----- CONTACT ----- */
-
-  /* 1 colonne : formulaire au-dessus des réseaux */
-  .contact-grille {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ============================================================
-   STYLE POUR PETIT TÉLÉPHONE (écrans ≤ 500px)
-   ============================================================ */
-
-@media (max-width: 500px) {
-  h1 {
-    font-size: 36px;
-  }
-
-  h2 {
-    font-size: 26px;
-  }
-
-  .hero-photo img {
-    width: 220px;
-    height: 220px;
-  }
-
-  /* Compétences : 1 seule colonne sur petit téléphone */
-  .grille-competences {
-    grid-template-columns: 1fr;
-  }
-}
-/* ============================================================
-   BARRE DE NAVIGATION FIXE EN BAS (style TikTok)
-   Visible UNIQUEMENT sur mobile (≤ 900px)
-   ============================================================ */
-
-.barre-bas {
-  position: fixed; /* reste toujours en bas de l'écran */
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 65px; /* hauteur de la barre */
-  background-color: var(--carte); /* fond sombre */
-  border-top: 1px solid var(--bordure); /* fine ligne en haut */
-  display: flex; /* les 6 liens sur une ligne */
-  justify-content: space-around; /* espace égal entre chaque */
-  align-items: center; /* centre verticalement */
-  z-index: 100; /* passe au-dessus du contenu */
-  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.4); /* ombre vers le haut */
-}
-
-/* Chaque lien de la barre (icône + texte en dessous) */
-.barre-bas a {
-  display: flex;
-  flex-direction: column; /* icône au-dessus du texte */
-  align-items: center; /* centré horizontalement */
-  justify-content: center;
-  flex: 1; /* chaque lien prend la même largeur */
-  height: 100%;
-  font-size: 20px; /* taille de l'icône */
-  color: var(--texte-gris); /* couleur par défaut (gris) */
-  transition: 0.3s;
-  gap: 2px; /* petit espace entre icône et texte */
-}
-
-/* Le texte sous l'icône */
-.barre-bas a span {
-  font-size: 10px; /* tout petit texte */
-  font-weight: 500;
-}
-
-/* Au clic / survol : le lien devient bleu */
-.barre-bas a:hover,
-.barre-bas a:active {
-  color: var(--bleu);
-}
-
-/* Le lien de la section où on est actuellement (classe ajoutée par JS) */
-.barre-bas a.actif {
-  color: var(--bleu);
-}
-
-/* ============================================================
-   ESPACE EN BAS POUR NE PAS CACHER LE CONTENU SOUS LA BARRE
-   ============================================================ */
-
-/* Sans ça, le footer serait caché derrière la barre.
-   On ajoute du padding en bas du body. */
-@media (max-width: 900px) {
-  body {
-    padding-bottom: 65px; /* même hauteur que la barre */
-  }
-}
-
-/* ============================================================
-   CACHER LA BARRE SUR ORDINATEUR
-   ============================================================ */
-
-/* Sur ordinateur (écran > 900px), la barre ne s'affiche PAS.
-   On utilise la version normale du menu en haut. */
-@media (min-width: 901px) {
-  .barre-bas {
-    display: none;
-  }
-}
->>>>>>> 0d246d37dfeeb7897b8d698462d5850ec2dce3ce
