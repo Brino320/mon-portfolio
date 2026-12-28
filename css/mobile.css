@@ -48,7 +48,7 @@
     padding-bottom: 65px;
   }
 
-  /* ----- BARRE DE NAVIGATION FIXE EN BAS (style TikTok) ----- */
+  /* ----- BARRE DE NAVIGATION FIXE EN BAS ----- */
   .barre-bas {
     display: flex;
     position: fixed;
@@ -86,7 +86,7 @@
     color: var(--bleu);
   }
 
-  /* ----- BOUTON RETOUR EN HAUT (au-dessus de la barre) ----- */
+  /* ----- BOUTON RETOUR EN HAUT ----- */
   .retour-haut {
     bottom: 80px;
   }
